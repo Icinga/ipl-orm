@@ -27,5 +27,6 @@ class Office extends Model
     public function createRelations(Relations $relations)
     {
         $relations->hasMany('employee', Employee::class);
+        $relations->hasMany('machine', Machine::class);
     }
 }
