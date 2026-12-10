@@ -72,6 +72,18 @@ class EnumCastTest extends TestCase
         $this->behavior->toDb(Priority::Low, 'color', null);
     }
 
+    public function testToDbConvertsEachValueOfAList(): void
+    {
+        $this->assertSame(['red', 'blue'], $this->behavior->toDb([Color::Red, 'blue'], 'color', null));
+    }
+
+    public function testToDbThrowsForInvalidBackingValueInAList(): void
+    {
+        $this->expectException(ValueConversionException::class);
+
+        $this->behavior->toDb(['red', 'purple'], 'color', null);
+    }
+
     public function testToDbPassesThroughNull(): void
     {
         $this->assertNull($this->behavior->toDb(null, 'color', null));
